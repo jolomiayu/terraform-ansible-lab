@@ -1,0 +1,20 @@
+---
+- name: Deploy Nginx Container
+  hosts: web
+  become: yes
+
+  tasks:
+
+    - name: Pull nginx image
+      command: docker pull nginx
+
+    - name: Remove existing container
+      command: docker rm -f nginx-container
+      ignore_errors: yes
+
+    - name: Run nginx container
+      command: >
+        docker run -d
+        --name nginx-container
+        -p 8080:80
+        nginx
